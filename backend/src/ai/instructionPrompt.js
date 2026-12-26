@@ -6,7 +6,15 @@ export function buildInstructionPrompt(room, instruction) {
     floor: room.floor,
     windows: room.windows,
     doors: room.doors,
-    furniture: (room.furniture ?? []).map(({ id, type, color }) => ({ id, type, color })),
+    furniture: (room.furniture ?? []).map(
+  ({ id, type, color, position, sizeM }) => ({
+    id,
+    type,
+    color,
+    position,
+    sizeM,
+  })
+),
   };
 
   // Remove < and > so the user cannot close our <request> tag early
@@ -28,6 +36,14 @@ Answer with ONE JSON object only (no markdown, no extra text). Rules:
 - lighting: { "tone": "warm" | "neutral" | "cool", "add": [fixtures to add, for example "floor lamp"] } when they mention lighting, otherwise null. "Warm lighting" means tone "warm".
 - addFurniture: items to add. "type" must be one of: bed, sofa, chair, table, desk, wardrobe, shelf, tv, lamp, plant, rug, curtain, other. "quantity" is a whole number from 1 to 10 ("some plants" means 3). "placement" must be one of: corners, along_wall, center, near_window.
 - removeFurniture: ids of EXISTING furniture the user wants removed. Use only ids from the current room (for example "f2"), otherwise [].
+- updateFurniture: changes to the appearance of EXISTING furniture.
+  Each item must contain:
+  { "id": existingFurnitureId, "color": hex, "colorName": plain-English color }
+  Use only IDs from the current room.
+  Only include furniture whose color the user explicitly wants changed.
+  Never use this field to add, remove, or move furniture.
+  Otherwise return [].
+- Preserve existing furniture positions, dimensions and orientations.
 - decor: other small decorations as short phrases (for example "wall art"), otherwise [].
 - summary: one short sentence describing the requested redesign.
 - If the request contains no design change at all (a question, nonsense, or something unrelated), return null or [] for every field and write a short summary.
@@ -39,6 +55,7 @@ Use exactly this format. The example only shows the format for the request "make
   "floor": null,
   "lighting": { "tone": "warm", "add": ["floor lamp"] },
   "addFurniture": [ { "type": "plant", "quantity": 3, "placement": "corners" } ],
+  "updateFurniture": [],
   "removeFurniture": [],
   "decor": [],
   "summary": "Modern look with light blue walls, warm lighting and three plants."

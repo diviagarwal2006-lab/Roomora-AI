@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:5000');
 
 // Calls the backend. Returns the "data" part, or throws an Error with a friendly message.
 async function request(path, options) {
@@ -26,10 +26,10 @@ export function analyzeRoom(files) {
   return request('/api/analyze-room', { method: 'POST', body: formData });
 }
 
-export function generateDesign(roomId, instruction) {
+export function generateDesign(roomId, instruction, photoIndex = 0) {
   return request('/api/generate-design', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ roomId, instruction }),
+    body: JSON.stringify({ roomId, instruction, photoIndex }),
   });
 }

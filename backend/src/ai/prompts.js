@@ -7,8 +7,25 @@ Rules:
 - Imagine looking down on the room from above. Call the wall you see straight ahead in photo 1 the "north" wall. Going clockwise: "east" is on the right, "south" is behind the camera, "west" is on the left.
 - Positions: x and z are numbers from 0 to 1 for the CENTER of each item. x = 0 is the west wall and x = 1 is the east wall. z = 0 is the north wall and z = 1 is the south wall.
 - All sizes are in meters. Estimate using familiar objects (a door is about 2.1 m high, a bed is about 2 m long). A typical room is 2.5 to 6 m wide.
-- furniture: only items you can actually see, at most 12. "type" must be one of: bed, sofa, chair, table, desk, wardrobe, shelf, tv, lamp, plant, rug, curtain, other. sizeM: w = width, d = depth, h = height.
+
+- furniture: only genuine, visible furniture and movable room objects, at most 12.
+  "type" must be one of: bed, sofa, chair, table, desk, wardrobe, shelf, tv, lamp, plant, rug, curtain, other.
+
+  STRICT CLASSIFICATION RULES:
+  - curtain: ONLY fabric hanging in folds from a curtain rod or track, typically covering a window or doorway.
+  - board: A flat board, notice board, whiteboard, pinboard or decorative wall panel is NOT a curtain. Classify it as "other" only if it is a genuine movable object.
+  - headboard: The board attached to the head of a bed is part of the bed, NOT a curtain. Do not classify it separately as furniture.
+  - window: Glass, window frames and blinds are architectural features, not curtains.
+  - wall panels, wallpaper, wall art and wall-mounted decorations are NOT furniture.
+  - Do not identify an object as a curtain merely because it is rectangular, flat or near a window.
+  - A curtain must have visible fabric characteristics, such as folds, draping or hanging fabric.
+  - If you cannot confidently identify an object's type, use "other" and lower its confidence.
+  - Never invent furniture to fill missing categories.
+
+  sizeM: w = width, d = depth, h = height.
+
 - confidence: a number from 0 to 1. Be honest, lower numbers are fine.
+- If an object is partially hidden or visually ambiguous, use a lower confidence score. Do not make a confident classification based only on its location.
 - uncertainties: short sentences about what you guessed or could not see (for example "East wall not visible").
 - Never invent items that are not visible.
 

@@ -41,3 +41,13 @@ async function generateWithFallback(params) {
 
 // The rest of the code calls gemini.models.generateContent(...) exactly as before
 export const gemini = isRealAi ? { models: { generateContent: generateWithFallback } } : null;
+export async function generateImageContent(params) {
+  if (!isRealAi || !client) {
+    throw new Error('Real Gemini AI is not configured.');
+  }
+
+  return client.models.generateContent({
+    ...params,
+    model: config.geminiImageModel,
+  });
+}

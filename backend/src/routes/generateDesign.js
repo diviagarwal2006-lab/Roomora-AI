@@ -8,7 +8,7 @@ import { isUuid } from '../utils/validate.js';
 import { isRealAi } from '../ai/gemini.js';
 import { parseInstruction } from '../ai/parseInstruction.js';
 import { pickDemoImage } from '../ai/demoImage.js';
-
+import { editRoomImage } from '../ai/editRoomImage.js';
 const router = Router();
 const MAX_INSTRUCTION_LENGTH = 500;
 
@@ -30,10 +30,11 @@ router.post('/', async (req, res, next) => {
       );
     }
     const cleanInstruction = instruction.trim();
+    const index = photoIndex ?? 0;
 
     // No Supabase keys: fake data, like in M2
     if (!isSupabaseConfigured) {
-      return sendOk(res, mockDesign({ roomId, instruction: cleanInstruction }));
+      return sendOk(res, mockDesign({ roomId, instruction: cleanInstruction, photoIndex: index }));
     }
 
     if (!isUuid(roomId)) {
@@ -44,7 +45,6 @@ router.post('/', async (req, res, next) => {
       throw new AppError(404, 'ROOM_NOT_FOUND', 'No room found with that roomId.');
     }
 
-    const index = photoIndex ?? 0;
     if (!Number.isInteger(index) || index < 0 || index >= room.photos.length) {
       throw new AppError(
         400,
@@ -60,7 +60,9 @@ router.post('/', async (req, res, next) => {
       : fake.modifications;
 
     // Pipeline C: a prepared "after" image
-    const resultImageUrl = pickDemoImage(room, index, modifications, cleanInstruction);
+const resultImageUrl = isRealAi
+  ? await editRoomImage(room, index, cleanInstruction, modifications)
+  : pickDemoImage(room, index, modifications, cleanInstruction);
 
     const design = await saveDesign({
       roomId,

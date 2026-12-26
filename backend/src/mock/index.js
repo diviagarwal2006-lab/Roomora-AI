@@ -32,15 +32,20 @@ export function mockDesign({
   designId = 'mock-design-1',
   roomId = 'mock-room-1',
   instruction = DEFAULT_INSTRUCTION,
+  photoIndex = 0,
 } = {}) {
+  const isAngle2 = photoIndex === 1 || instruction.toLowerCase().includes('sage') || instruction.toLowerCase().includes('green');
+  const originalImageUrl = isAngle2 ? '/samples/room2.jpg' : '/samples/room1.jpg';
+  const resultImageUrl = isAngle2 ? '/samples/green-walls.jpg' : '/samples/modern-light-blue.jpg';
+
   return {
     designId,
     status: 'done',
     roomId,
     instruction,
     modifications,
-    originalImageUrl: 'https://placehold.co/800x600?text=Original+Room',
-    resultImageUrl: 'https://placehold.co/800x600/add8e6/333333?text=Redesigned+Room',
+    originalImageUrl,
+    resultImageUrl,
     room,
     mock: true,
     createdAt: new Date().toISOString(),
