@@ -57,7 +57,7 @@ router.post('/', uploadPhotos, validatePhotos, processPhotos, async (req, res, n
     }
 
     // "mock" is false only when BOTH the analysis and the storage are real
-    result.mock = !(isRealAi && isSupabaseConfigured);
+   result.mock = !isRealAi;
 
     sendOk(res, result);
   } catch (err) {
