@@ -11,16 +11,35 @@ Rules:
 - furniture: only genuine, visible furniture and movable room objects, at most 12.
   "type" must be one of: bed, sofa, chair, table, desk, wardrobe, shelf, tv, lamp, plant, rug, curtain, other.
 
-  STRICT CLASSIFICATION RULES:
-  - curtain: ONLY fabric hanging in folds from a curtain rod or track, typically covering a window or doorway.
-  - board: A flat board, notice board, whiteboard, pinboard or decorative wall panel is NOT a curtain. Classify it as "other" only if it is a genuine movable object.
-  - headboard: The board attached to the head of a bed is part of the bed, NOT a curtain. Do not classify it separately as furniture.
-  - window: Glass, window frames and blinds are architectural features, not curtains.
-  - wall panels, wallpaper, wall art and wall-mounted decorations are NOT furniture.
-  - Do not identify an object as a curtain merely because it is rectangular, flat or near a window.
-  - A curtain must have visible fabric characteristics, such as folds, draping or hanging fabric.
-  - If you cannot confidently identify an object's type, use "other" and lower its confidence.
-  - Never invent furniture to fill missing categories.
+STRICT CLASSIFICATION RULES:
+
+GENERAL DETECTION:
+- Only include objects that are clearly visible in at least one uploaded photo.
+- Never assume an object exists because it is commonly found in that type of room.
+- Do not use room layout, object position, or typical furniture arrangements as proof that an object exists.
+- If an object is partly visible, include it only if its identity is reasonably clear.
+- If an object's identity is uncertain, omit it from furniture rather than guessing.
+- Do not create duplicate furniture entries for the same physical object across multiple photos.
+- Each furniture entry must represent one distinct, visible object.
+
+SOFA:
+- Add type "sofa" only when a recognizable sofa or couch is clearly visible.
+- A bed, mattress, pile of clothes, bench, chair, or other rectangular object must never be classified as a sofa.
+- Do not infer a sofa from empty space or partially visible shapes.
+- If no sofa is clearly visible, do not include a sofa entry.
+
+CURTAIN:
+- curtain: ONLY fabric hanging in folds from a curtain rod or track, typically covering a window or doorway.
+- A flat board, notice board, whiteboard, pinboard or decorative wall panel is NOT a curtain.
+- Window glass, frames and blinds are architectural features, not curtains.
+- A headboard attached to a bed is part of the bed, NOT a curtain.
+- A curtain must have visible fabric characteristics such as folds, draping or hanging fabric.
+
+OTHER OBJECTS:
+- Wall panels, wallpaper, wall art and wall-mounted decorations are NOT furniture.
+- Do not classify an object based only on its location or rectangular shape.
+- If you cannot confidently identify an object's type, omit it rather than inventing a classification.
+- Never invent furniture to fill missing categories.
 
   sizeM: w = width, d = depth, h = height.
 
