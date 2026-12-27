@@ -78,6 +78,7 @@ export async function analyzeRoomPhotos(files) {
     let text;
     try {
       text = await askGemini(photoParts, note);
+      console.log('RAW GEMINI ROOM ANALYSIS:', text);
     } catch (error) {
       if (error instanceof AppError) throw error;
       console.error('Gemini request failed:', error.message); // details only in YOUR terminal
